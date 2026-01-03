@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+from src.sensor import Sensor
 from src.alarm import Alarm
 
 
@@ -13,5 +15,13 @@ class StubSensor:
 
 def test_alarm_is_on_at_lower_threshold():
     alarm = Alarm(StubSensor())
+    alarm.check()
+    assert alarm.is_alarm_on
+
+
+def test_alarm_is_on_at_higher_threshold():
+    stub = Mock(Sensor)
+    stub.sample_pressure.return_value = 21.0
+    alarm = Alarm(stub)
     alarm.check()
     assert alarm.is_alarm_on

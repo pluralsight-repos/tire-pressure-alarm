@@ -14,7 +14,7 @@ class Alarm:
         # Bug - should be <= and >=
         if (
             pressure <= self._low_pressure_threshold
-            or pressure > self._high_pressure_threshold
+            or pressure >= self._high_pressure_threshold
         ):
             self._is_alarm_on = True
 
